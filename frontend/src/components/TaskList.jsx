@@ -2,7 +2,7 @@ import React from 'react'
 import TaskCard from './TaskCard';
 import TaskEmptyState from './TaskEmptyState';
 
-const TaskList = ({fitleredTasks, filter}) => {
+const TaskList = ({fitleredTasks, filter, handleTaskChanged}) => {
 
   if(!fitleredTasks || fitleredTasks.length === 0){
     return <TaskEmptyState filter={filter}/>
@@ -15,6 +15,7 @@ const TaskList = ({fitleredTasks, filter}) => {
         key={task._id}
         task={task}
         index={index}
+        handleTaskChanged={handleTaskChanged}
         />
       ))}
     </div>

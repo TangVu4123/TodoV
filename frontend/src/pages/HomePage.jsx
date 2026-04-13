@@ -7,7 +7,7 @@ import TaskList from '@/components/TaskList'
 import TaskListPagination from '@/components/TaskListPagination'
 import React, { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import axios from 'axios';
+import api from '@/lib/axios'
 
 const HomePage = () => {
   const [taskBuffer, setTaskBuffer] = useState([]);
@@ -23,7 +23,7 @@ const HomePage = () => {
   //logic
   const fetchTasks = async () => {
     try {
-      const res = await axios.get("http://localhost:5001/api/tasks");
+      const res = await api.get("/tasks");
       setTaskBuffer(res.data.tasks || []);
       setactiveTaskCount(res.data.activeCount || 0);
       setcompletedTaskCount(res.data.completedCount || 0);
@@ -46,6 +46,10 @@ const HomePage = () => {
     }
   });
 
+  const handleTaskChanged = () => {
+    fetchTasks();
+  };
+
   return (
     
     <div className="min-h-screen w-full relative">
@@ -62,7 +66,7 @@ const HomePage = () => {
 
       <Header />
 
-      <AddTask />
+      <AddTask handleNewTaskAdded={handleTaskChanged}/>
 
       <StatsAndFilers 
       filter = {filter}
@@ -71,7 +75,7 @@ const HomePage = () => {
       activeTaskCount={activeTaskCount}
       />
 
-      <TaskList fitleredTasks={filteredTasks} filter={filter}/>
+      <TaskList fitleredTasks={filteredTasks} filter={filter} handleTaskChanged={handleTaskChanged}/>
 
       <div className='flex flex-col itmes-center justify-between gap-6 sm:flex-row'>
         <TaskListPagination />
